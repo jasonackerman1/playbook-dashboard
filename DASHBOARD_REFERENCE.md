@@ -272,6 +272,10 @@ Certified, Manager Summary) with one % column per curriculum; light/dark mode; t
 OMNIA-scorecard rule had 117 of 139 certified; the drop is expected since almost nobody has finished
 Layered Security and BlueIrisIQ yet.)
 
+**Playbook Metrics button (added 2026-12-02):** "📈 Public Sector Playbook Metrics" in the header, left of
+Export, same as Healthcare's button. Opens `playbook.html?playbook=Public+Sector+Playbook` in a new tab;
+Playbook Traffic reads the `playbook` link parameter and pre-sets its Playbook filter (still changeable).
+
 **Homepage card:** "Public Sector Certification" ("Certified = every course in every curriculum"):
 learners, % certified, certified / in progress / not started, from the same loader.
 

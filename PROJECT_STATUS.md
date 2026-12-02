@@ -1,6 +1,36 @@
 # Playbook Dashboard — Project Status
 
-Last updated: 2026-11-24
+Last updated: 2026-12-02
+
+---
+
+## Recent Changes (2026-11-30 → 12-02)
+
+**Public Sector: "Public Sector Playbook Metrics" button (2026-12-02).** Same as Healthcare's button: opens
+Playbook Traffic filtered to Public Sector Playbook (`playbook.html?playbook=Public+Sector+Playbook`).
+Only Public Sector got one (Jason's call; not Onboarding/Leaderboard).
+
+**Deploy glitch, 2026-11-30: "No artifacts named github-pages were found."** 4 of 6 deploys failed that
+way. The build and upload succeed; GitHub's API doesn't list the just-uploaded artifact for a few moments,
+so the deploy step finds nothing. Not a reported outage. Fix each time: start a NEW run (Actions → the
+workflow → Run workflow). Clicking Re-run on the failed run fails with "Multiple artifacts named
+github-pages" because the earlier upload stays on that run. Likely made worse by the upload size: every
+deploy publishes the whole repo (~394 MB, mostly raw data in `leaderboard-data/` 200 MB and
+`onboarding-data/` 169 MB) when the site needs ~15 MB. **Proposed, not built (waiting on Jason):** publish
+only the site files (pages, `js/`, logos, `leaderboard-data.json`, `accelerate-progress.json`) and add a
+wait-and-retry before the deploy step, in all 7 workflows.
+
+**Internal Dashboard Traffic shows an earlier "Data through" date than Playbook Traffic.** By design: its
+date is the last visit to a dashboard, not the file's end date. 11.21–27 file: last dashboard visit Nov 25
+(no visits on the 26th or Thanksgiving). Offered to switch it to the file's end date; not changed.
+
+**Data files and privacy, discussed (nothing changed):** data files must stay in the repo because GitHub
+runs the scripts and every workflow rebuilds the homepage from all dashboards' data; Playbook Traffic,
+Healthcare and LMS Engagement need their older files; the newest-only folders (Onboarding, Leaderboard)
+could be cleaned. The repo and site are public (production is the HTML copied to the company server). A
+paid plan (Pro) only makes the repo private; Pages stays public. Production still loads the logos and the
+two JSON files from GitHub. Best fit for how Jason works: private repo + publish only what production needs
+(logos, two JSON) + review dashboards locally; full lock-down = company org on Enterprise Cloud.
 
 ---
 

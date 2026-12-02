@@ -2347,6 +2347,7 @@ PS_V2_TEMPLATE = r'''<!DOCTYPE html>
     <img src="https://jasonackerman1.github.io/playbook-dashboard/KMA-drk.svg" class="kma-logo kma-logo-light" alt="KM Academy">
   </div>
   <div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;">
+    <a href="playbook.html?playbook=Public+Sector+Playbook" target="_blank" class="btn-theme print-hide" style="text-decoration:none;white-space:nowrap;">&#128200; Public Sector Playbook Metrics</a>
     <div class="export-drop print-hide" id="export-drop">
       <button class="btn-export" onclick="toggleExportDrop()">&#128438; Export &#9660;</button>
       <div class="export-menu" id="export-menu">
