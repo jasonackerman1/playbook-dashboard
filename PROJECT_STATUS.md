@@ -1,6 +1,21 @@
 # Playbook Dashboard — Project Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-04
+
+---
+
+## Recent Changes (2026-12-04)
+
+**Deploy fix built and pushed (all 7 workflows).** The "No artifacts named github-pages" failure came back
+on the 12.04 Public Sector data push (two fresh runs were needed). Each workflow's deploy job now:
+1. copies only the site into `_site/`: every root `*.html`, `KMA-wht.svg`, `KMA-drk.svg`,
+   `leaderboard-data.json`, `accelerate-progress.json` and `js/` (~15 MB, was ~396 MB of the whole repo);
+2. waits 20 s after the upload, deploys, and if that fails waits 60 s and deploys once more.
+Raw data is no longer published on GitHub Pages (it's still in the repo). **If a new dashboard needs another
+file served (an image, a JSON, a folder), add it to the "Collect site files" step in all 7 workflows.**
+Other sites use only the two logos and the two JSON files (checked across all of Documents).
+
+**Public Sector data 12.04.2026** added; live ("Data through December 4, 2026") after a second fresh run.
 
 ---
 
