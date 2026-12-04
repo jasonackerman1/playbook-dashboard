@@ -31,9 +31,8 @@ so the deploy step finds nothing. Not a reported outage. Fix each time: start a 
 workflow → Run workflow). Clicking Re-run on the failed run fails with "Multiple artifacts named
 github-pages" because the earlier upload stays on that run. Likely made worse by the upload size: every
 deploy publishes the whole repo (~394 MB, mostly raw data in `leaderboard-data/` 200 MB and
-`onboarding-data/` 169 MB) when the site needs ~15 MB. **Proposed, not built (waiting on Jason):** publish
-only the site files (pages, `js/`, logos, `leaderboard-data.json`, `accelerate-progress.json`) and add a
-wait-and-retry before the deploy step, in all 7 workflows.
+`onboarding-data/` 169 MB) when the site needs ~15 MB. Proposed fix: publish only the site files and add a
+wait-and-retry, in all 7 workflows. **Built and pushed 2026-12-04; see the entry above.**
 
 **Internal Dashboard Traffic shows an earlier "Data through" date than Playbook Traffic.** By design: its
 date is the last visit to a dashboard, not the file's end date. 11.21–27 file: last dashboard visit Nov 25
