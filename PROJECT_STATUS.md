@@ -1,6 +1,23 @@
 # Playbook Dashboard — Project Status
 
-Last updated: 2026-12-04
+Last updated: 2026-12-07
+
+---
+
+## Recent Changes (2026-12-07)
+
+**Weekly data refresh, all live.** New data went in for:
+- Playbook Traffic (the week of 11.28 to 12.04)
+- Accelerate Onboarding and Leaderboard (12.07; the 5 Accelerate files went into both folders)
+- Public Sector, Healthcare and Layered Security (12.07)
+
+**All 7 workflow runs deployed on the first try.** This was the first full drop since the 12-04 deploy fix, and there were no "No artifacts named github-pages" failures.
+
+**The Playbook Traffic push didn't start a workflow.** The commit had only been made locally and was never pushed. Once pushed, the workflow ran and the dashboard shows "Data through December 4, 2026". If no run shows up in Actions after a data drop, first check that the commit actually reached GitHub.
+
+**Confirmed, no change:** Accelerate Onboarding counts a course as done from the LMS Item Completion Status, not from the completion date (the date is only displayed). The Cert Journey stages need both.
+
+**Work-timeline automation:** Jason set up a weekly Claude desktop automation, starting Friday 2026-12-04. It reads each work project's `PROJECT_STATUS.md` to update his work timeline, so keep this file's dated "Recent Changes" entries current.
 
 ---
 
