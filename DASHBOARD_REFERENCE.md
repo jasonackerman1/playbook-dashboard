@@ -471,6 +471,23 @@ additional, higher-level view of the later stages the main tab never modeled.
 **Nav:** bi-directional hamburger menu linking to Playbook Traffic, Healthcare Certification,
 Public Sector Certification.
 
+### `accelerate-progress.json` (written by this build for the Accelerate playbook)
+Feeds the playbook's **My Journey** (each rep) and **My Team Journey** (their manager) pages and the
+nav items that show them. Rebuilt on every Onboarding run, so it refreshes with each Monday drop and
+each new Playbook Traffic file.
+- `people`: one record per enrolled rep, keyed by the SHA-256 of the lowercase email: `name`, `email`,
+  `title`, `market`, `ca`, `hireDate`, `assignDate`, and `curricula` (each course as
+  `[id, done, date, due, registered]`; `registered` = signed up for a live workshop not yet attended,
+  which is never past due, matching `waitingOnWorkshop()`).
+- `teams`: managers of enrolled reps (hashed manager email from the LMS manager email column) →
+  `{name, reps: [rep keys]}`. A manager = anyone listed as an enrolled rep's manager.
+- `pages` (added 2026-12-09): playbook section pages the rep has opened, `{page: first visit date}`,
+  from the Playbook Traffic exports (`data/playbook-weekly-*` / `-monthly-*`, Url containing
+  `/accelerate_sales_playbook/`). 11 pages count (Program Overview through Pipeline Ownership).
+  Shown as "Read x / y" on My Journey and My Team Journey; **never counts toward % complete.**
+  12/7 data: 86 of 97 reps have reading history.
+- Names/emails are in this public file by Jason's call (2026-11-23): the dashboards already show them.
+
 ---
 
 ## 8. Accelerate Leaderboard

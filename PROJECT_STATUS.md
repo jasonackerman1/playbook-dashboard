@@ -1,8 +1,16 @@
 # Playbook Dashboard — Project Status
 
-Last updated: 2026-12-07
+Last updated: 2026-12-09
 
 ---
+
+## Recent Changes (2026-12-09)
+
+- **`accelerate-progress.json` now includes playbook reading** (`pages` per rep: section page → first
+  visit date) from the Playbook Traffic exports, for the Accelerate playbook's My Journey / My Team
+  Journey pages. `_load_playbook_reading()` in `update_onboarding_dashboard.py`; the Onboarding
+  workflow already re-runs on new traffic files. 12/7 data: 86 of 97 reps have reading. Details:
+  `DASHBOARD_REFERENCE.md` §7.
 
 ## Recent Changes (2026-12-07)
 

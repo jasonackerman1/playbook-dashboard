@@ -3257,6 +3257,53 @@ def main():
 # ── Personal progress file for the Accelerate playbook's "My Journey" page ───
 PROGRESS_JSON = 'accelerate-progress.json'
 
+# Accelerate playbook section pages that count as "read" on My Journey.
+READ_PAGES = {'overview.html', 'welcome.html', 'understandingsalesforce.html', 'salesworkflow.html',
+              'coreportfolio.html', 'prospectingskills.html', 'salesforceprospecting.html', 'callprep.html',
+              'workingwithnumbers.html', 'movingdeals.html', 'pipelineownership.html'}
+
+def _load_playbook_reading():
+    """From the Playbook Traffic exports (data/playbook-weekly-*.xlsx and the older
+    data/playbook-monthly-*.xlsx): {email: {page: first visit date}} for the Accelerate
+    playbook's section pages. Feeds My Journey's "Read" checkmarks (2026-12-09)."""
+    reading = {}
+    folder = 'data'
+    if not os.path.isdir(folder):
+        return reading
+    files = sorted(f for f in os.listdir(folder)
+                   if re.match(r'playbook-(weekly|monthly)-.*\.xlsx$', f))
+    for fname in files:
+        try:
+            wb = openpyxl.load_workbook(os.path.join(folder, fname), read_only=True, data_only=True)
+        except Exception as e:
+            print(f"  WARNING: couldn't read {fname} for playbook reading: {e}")
+            continue
+        rows = wb.active.iter_rows(values_only=True)
+        header = next(rows, None) or ()
+        cols = {str(h or '').strip().lower(): i for i, h in enumerate(header)}
+        ie, idt, iu = cols.get('email'), cols.get('date'), cols.get('url')
+        if ie is None or idt is None or iu is None:
+            continue
+        for r in rows:
+            if not r or len(r) <= max(ie, idt, iu):
+                continue
+            url = str(r[iu] or '')
+            if '/accelerate_sales_playbook/' not in url:
+                continue
+            page = url.split('?')[0].split('#')[0].rsplit('/', 1)[-1]
+            if page not in READ_PAGES:
+                continue
+            email = str(r[ie] or '').strip().lower()
+            day = _date(r[idt])
+            if not email or not day:
+                continue
+            day = day[:10]
+            seen = reading.setdefault(email, {})
+            if page not in seen or day < seen[page]:
+                seen[page] = day
+        wb.close()
+    return reading
+
 def write_progress_json(records):
     """Write accelerate-progress.json for the playbook's "My Journey" and
     "My Team's Journey" pages. Each person is keyed by the SHA-256 of their
@@ -3274,6 +3321,7 @@ def write_progress_json(records):
     as_of = extract_date(reports[-1]) if reports else None
     # Course titles/types are stored once in "courses"; each person only lists
     # [id, done, date, due, registered] per course, in curriculum order.
+    reading = _load_playbook_reading()
     courses = {}
     people = {}
     teams = {}
@@ -3308,6 +3356,9 @@ def write_progress_json(records):
             'assignDate': p['assignDate'],
             'curricula':  curricula,
         }
+        pages = reading.get(email.strip().lower())
+        if pages:
+            people[key]['pages'] = pages   # playbook pages read: page -> first visit date
     out = {
         'asOf':        as_of,
         'programDays': PROGRAM_DAYS,
@@ -3318,7 +3369,8 @@ def write_progress_json(records):
     }
     with open(PROGRESS_JSON, 'w', encoding='utf-8') as f:
         json.dump(out, f, separators=(',', ':'), ensure_ascii=False)
-    print(f"Wrote {PROGRESS_JSON} ({len(people)} people, {len(teams)} managers, data as of {as_of})")
+    print(f"Wrote {PROGRESS_JSON} ({len(people)} people, {len(teams)} managers, "
+          f"{sum(1 for p in people.values() if p.get('pages'))} with playbook reading, data as of {as_of})")
 
 
 if __name__ == '__main__':
