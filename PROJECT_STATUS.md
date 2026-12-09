@@ -6,6 +6,10 @@ Last updated: 2026-12-09
 
 ## Recent Changes (2026-12-09)
 
+- **`accelerate-progress.json` now includes `path`** per rep (`_path_score()`, the dashboard's own path
+  score rule) for the playbook's "Playbook habit" and manager coaching. 12/7 data: 10 Playbook-led,
+  17 Mixed, 67 Skipping of 94. Program Overview stays unmapped (no onboarding course on it).
+
 - **`accelerate-progress.json` now includes playbook reading** (`pages` per rep: section page → first
   visit date) from the Playbook Traffic exports, for the Accelerate playbook's My Journey / My Team
   Journey pages. `_load_playbook_reading()` in `update_onboarding_dashboard.py`; the Onboarding

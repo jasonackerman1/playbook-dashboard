@@ -3304,6 +3304,52 @@ def _load_playbook_reading():
         wb.close()
     return reading
 
+# Same mapping and rule as the dashboard's Activity Timeline path score (JS PLAYBOOK_CURRIC
+# and "Path score" in the rep detail): a completed course counts as "playbook-led" when the
+# rep opened a page of that course's section the same day or the day before.
+PATH_PAGE_CURRIC = {
+    'welcome': 'ACCELERATE_GS', 'understandingsalesforce': 'ACCELERATE_GS',
+    'salesworkflow': 'ACCELERATE_SW', 'coreportfolio': 'ACCELERATE_CP',
+    'prospectingskills': 'ACCELERATE_P', 'salesforceprospecting': 'ACCELERATE_P',
+    'callprep': 'ACCELERATE_SS', 'workingwithnumbers': 'ACCELERATE_SS',
+    'movingdeals': 'ACCELERATE_PM', 'pipelineownership': 'ACCELERATE_PM',
+}
+
+def _url_slug(url):
+    m = re.search(r'/([^/]+?)(?:\.html)?(?:\?.*)?$', url or '')
+    if not m or not m.group(1) or m.group(1) == 'accelerate_sales_playbook':
+        return 'index'
+    return m.group(1).lower()
+
+def _path_score(p):
+    """[playbook-led completions, all completions] since the program start, exactly as
+    the dashboard's path score counts them (>= 60% Playbook-led, 30-59% Mixed, < 30%
+    Skipping playbook). None when nothing is completed yet."""
+    from datetime import date as _d, timedelta as _td
+    start = p.get('assignDate') or ''
+    visits = {}
+    for v in p.get('playbook', []):
+        if start and not (v.get('date') or '') >= start:
+            continue
+        cid = PATH_PAGE_CURRIC.get(_url_slug(v.get('url')))
+        if cid:
+            visits.setdefault(cid, set()).add(v.get('date'))
+    led = total = 0
+    for cid, _name in CURRICULA:
+        c = p['curricula'].get(cid)
+        if not c:
+            continue
+        days = visits.get(cid, set())
+        for i in c['items']:
+            if not (i.get('done') and i.get('date')) or (start and i['date'] < start):
+                continue
+            total += 1
+            before = (_d.fromisoformat(i['date'][:10]) - _td(days=1)).isoformat()
+            if i['date'] in days or before in days:
+                led += 1
+    return [led, total] if total else None
+
+
 def write_progress_json(records):
     """Write accelerate-progress.json for the playbook's "My Journey" and
     "My Team's Journey" pages. Each person is keyed by the SHA-256 of their
@@ -3356,6 +3402,9 @@ def write_progress_json(records):
             'assignDate': p['assignDate'],
             'curricula':  curricula,
         }
+        path = _path_score(p)
+        if path:
+            people[key]['path'] = path     # [playbook-led, completed] like the dashboard's path score
         pages = reading.get(email.strip().lower())
         if pages:
             people[key]['pages'] = pages   # playbook pages read: page -> first visit date

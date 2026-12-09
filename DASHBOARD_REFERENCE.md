@@ -486,6 +486,12 @@ each new Playbook Traffic file.
   `/accelerate_sales_playbook/`). 11 pages count (Program Overview through Pipeline Ownership).
   Shown as "Read x / y" on My Journey and My Team Journey; **never counts toward % complete.**
   12/7 data: 86 of 97 reps have reading history.
+- `path` (added 2026-12-09): `[playbook-led completions, all completions]` since program start, computed
+  by `_path_score()` with exactly the dashboard's Activity Timeline path-score rule (a completed course
+  counts when a page of its section was opened the same day or the day before; Program Overview is not
+  mapped since no onboarding course is on it). Shown on My Journey / My Team Journey as the "Playbook
+  habit": 60%+ "Playbook first", 30-59% "Building the habit", under 30% "Start in the playbook"
+  (dashboard: Playbook-led / Mixed / Skipping playbook). 12/7 data: 10 / 17 / 67 of 94.
 - Names/emails are in this public file by Jason's call (2026-11-23): the dashboards already show them.
 
 ---
