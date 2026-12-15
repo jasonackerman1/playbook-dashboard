@@ -19,7 +19,15 @@ Closed Won deal that didn't count before. The "Certified" hover help mentions bo
 
 **Homepage Layered Security card: US / Canada counts.** Right-aligned across from the total learners
 number: 🇺🇸 US count and 🇨🇦 Canada count (12.15: 508 / 97), same .ca email rule as the dashboard tabs.
-The total, completion rate and pills still count both countries together.
+The total, completion rate and pills still count both countries together. Later the same day the flag
+counts were made larger (no change to card height), and the **Accelerate Onboarding card** got the same
+split (12.15: 🇺🇸 89 / 🇨🇦 8 of 97; Canada = reps on the `ACCELERATE_BCA` curriculum, the dashboard's own
+`isCanada` flag, which matches the .ca email rule).
+
+**Explained, no change:** Onboarding's "97 total learners" = everyone in the newest Curriculum Report:
+66 still in the program + 31 who completed it and are still listed. People who drop off the report
+(e.g. earlier graduates Haynes/Stolz/Kruse) aren't counted. Option offered, not decided: show "66 in
+program" as the big number instead.
 
 **Layered Security data 12.15.** Resmie's new Curricula Report is the first to include Canadian reps
 (the 12.14 one was US only): 605 people, 508 US and 97 Canada, same `LSFDS` curriculum and columns.

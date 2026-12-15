@@ -230,7 +230,9 @@ def onboarding_stats():
         (_d.today() - _d.fromisoformat(p['assignDate'])).days > 35
     )
     avg_pct = round(sum(p.get('overallPct', 0) for p in people) / total) if total else 0
-    return {'total': total, 'completed': completed, 'overdue': overdue, 'avg_pct': avg_pct}
+    ca      = sum(1 for p in people if p.get('isCanada'))  # Canadians are on the ACCELERATE_BCA curriculum
+    return {'total': total, 'completed': completed, 'overdue': overdue, 'avg_pct': avg_pct,
+            'us': total - ca, 'ca': ca}
 
 # ── Leaderboard stats ─────────────────────────────────────────────────────────
 def leaderboard_stats():
@@ -347,6 +349,8 @@ def generate_html(pb, hc, ps, ob, lb=None, ls=None, le=None, cc=None, st=None):
     ob_completed = ob['completed'] if ob else '—'
     ob_overdue   = ob['overdue']   if ob else '—'
     ob_avg_pct   = ob['avg_pct']   if ob else '—'
+    ob_us        = ob['us']        if ob else '—'
+    ob_ca        = ob['ca']        if ob else '—'
 
     ob_on_track  = (ob['total'] - ob['completed'] - ob['overdue']) if ob else '—'
 
@@ -427,8 +431,8 @@ def generate_html(pb, hc, ps, ob, lb=None, ls=None, le=None, cc=None, st=None):
   .stat-num{{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}}
   .stat-unit{{font-size:14px;color:var(--muted);font-weight:600;}}
   .stat-sub{{font-size:13px;color:var(--muted);margin-top:4px;font-weight:500;}}
-  .ls-country{{text-align:right;font-size:15px;color:var(--muted);font-weight:600;line-height:1.6;white-space:nowrap;}}
-  .ls-country b{{color:var(--text);font-weight:700;}}
+  .country-split{{text-align:right;font-size:20px;color:var(--muted);font-weight:600;line-height:1.45;white-space:nowrap;}}
+  .country-split b{{color:var(--text);font-weight:700;}}
   .stat-row{{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}}
 
   .pill{{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;}}
@@ -521,12 +525,18 @@ def generate_html(pb, hc, ps, ob, lb=None, ls=None, le=None, cc=None, st=None):
           <div class="card-desc">45-day new rep program</div>
         </div>
       </div>
-      <div>
-        <div class="stat-main">
-          <span class="stat-num" style="color:var(--accent)">{ob_total}</span>
-          <span class="stat-unit">total learners</span>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div class="stat-main">
+            <span class="stat-num" style="color:var(--accent)">{ob_total}</span>
+            <span class="stat-unit">total learners</span>
+          </div>
+          <div class="stat-sub">{ob_avg_pct}% avg completion</div>
         </div>
-        <div class="stat-sub">{ob_avg_pct}% avg completion</div>
+        <div class="country-split">
+          <div title="US learners">&#127482;&#127480; <b>{ob_us}</b></div>
+          <div title="Canada learners">&#127464;&#127462; <b>{ob_ca}</b></div>
+        </div>
       </div>
       <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;">
         <div class="stat-row" style="flex:1;">
@@ -667,7 +677,7 @@ def generate_html(pb, hc, ps, ob, lb=None, ls=None, le=None, cc=None, st=None):
           </div>
           <div class="stat-sub">{ls_rate}% completion rate</div>
         </div>
-        <div class="ls-country">
+        <div class="country-split">
           <div title="US learners">&#127482;&#127480; <b>{ls_us}</b></div>
           <div title="Canada learners">&#127464;&#127462; <b>{ls_ca}</b></div>
         </div>
