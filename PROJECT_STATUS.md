@@ -17,6 +17,10 @@ requirements note says "$3,000 or more", and a Canadian rep's (email ending .ca)
 counts at $3,000+ (`DEAL_MIN_AMOUNT_CA`). With the 12.14 Salesforce file this adds one Canadian rep's
 Closed Won deal that didn't count before. The "Certified" hover help mentions both amounts.
 
+**Homepage Layered Security card: US / Canada counts.** Right-aligned across from the total learners
+number: 🇺🇸 US count and 🇨🇦 Canada count (12.15: 508 / 97), same .ca email rule as the dashboard tabs.
+The total, completion rate and pills still count both countries together.
+
 **Layered Security data 12.15.** Resmie's new Curricula Report is the first to include Canadian reps
 (the 12.14 one was US only): 605 people, 508 US and 97 Canada, same `LSFDS` curriculum and columns.
 US completion 88% (448 of 508), Canada 54% (52 of 97).
@@ -26,8 +30,7 @@ starts with COMPLETE **and** its Completion Date is in the current fiscal year (
 Accelerate Onboarding, which counts from status alone, it needs the date to place the completion in the
 fiscal year.
 
-**Open:** the homepage Layered Security card still shows both countries combined (605). The
-requirements note still says "Direct Sales" and names the US Salesforce tag. Canada shows 0 Certified /
+**Open:** the requirements note still says "Direct Sales" and names the US Salesforce tag. Canada shows 0 Certified /
 Closed Won: ask Resmie whether the Certification and OPS reports include Canadian reps.
 
 ---

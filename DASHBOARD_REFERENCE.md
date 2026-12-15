@@ -337,7 +337,7 @@ information already in the stat row.
   Everything on the page follows the active tab: stat cards (Total Enrolled = that country's count),
   charts, the Market dropdown (US regions vs. Canadian provinces), roster and exports (PDF filter line
   shows "Country: US/Canada"; Excel file names end `-us` / `-ca`). Canada uses the same `LSFDS`
-  curriculum. 12.15 data: 508 US, 97 Canada. The homepage card still shows both countries combined.
+  curriculum. 12.15 data: 508 US, 97 Canada. The homepage card shows the combined total plus a 🇺🇸 / 🇨🇦 learner count on the right (same .ca rule).
 
 **Nav:** triple-click home only (no hamburger menu to/from other dashboards).
 
