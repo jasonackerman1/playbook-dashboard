@@ -331,6 +331,12 @@ information already in the stat row.
   shows a "No certifications yet" message rather than a blank chart until the first real one lands.
 - **Roster sort:** clicking a column header sorts by it. Name/Manager default ascending (A→Z);
   Layered Security status/Overall %/Closed Won default descending (best-first / highest-first).
+- **US / Canada tabs** (added 2026-12-15): a tab bar under the header splits the roster by country.
+  **Country comes from the email address:** ending in `.ca` = Canada, anything else = US. Opens on US.
+  Everything on the page follows the active tab: stat cards (Total Enrolled = that country's count),
+  charts, the Market dropdown (US regions vs. Canadian provinces), roster and exports (PDF filter line
+  shows "Country: US/Canada"; Excel file names end `-us` / `-ca`). Canada uses the same `LSFDS`
+  curriculum. 12.15 data: 508 US, 97 Canada. The homepage card still shows both countries combined.
 
 **Nav:** triple-click home only (no hamburger menu to/from other dashboards).
 

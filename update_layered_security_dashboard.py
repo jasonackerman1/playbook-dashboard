@@ -407,6 +407,11 @@ def generate_html(people, date_label, sales_cert, sales_deals, date_iso=''):
   /* ── Curriculum note ── */
   .curriculum-note{{padding:9px 28px;background:var(--surface2);border-bottom:1px solid var(--border);font-size:11.5px;color:var(--muted);line-height:1.5;}}
   .curriculum-note b{{color:var(--text);}}
+  .country-tabs{{display:flex;border-bottom:1px solid var(--border);background:var(--surface);padding:0 28px;}}
+  .country-tab{{background:transparent;border:none;border-bottom:3px solid transparent;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em;padding:11px 20px 9px;cursor:pointer;transition:all .15s;}}
+  .country-tab:hover{{color:var(--text);}}
+  .country-tab.active{{color:var(--accent);border-bottom-color:var(--accent);}}
+  .country-tab .tab-count{{font-weight:500;font-size:11px;margin-left:6px;opacity:.75;}}
 
   /* ── Filters ── */
   .filters{{padding:14px 28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border);background:var(--surface);}}
@@ -567,6 +572,10 @@ def generate_html(people, date_label, sales_cert, sales_deals, date_iso=''):
     <button class="btn-theme" id="btn-theme" onclick="toggleTheme()">&#9728; Light</button>
   </div>
 </div>
+<div class="country-tabs print-hide">
+  <button class="country-tab active" id="tab-us" onclick="setCountry('us')">&#127482;&#127480; US<span class="tab-count" id="tab-us-count"></span></button>
+  <button class="country-tab" id="tab-ca" onclick="setCountry('ca')">&#127464;&#127462; Canada<span class="tab-count" id="tab-ca-count"></span></button>
+</div>
 <div class="curriculum-note print-hide">Earning the Certified Layered Security Specialist designation requires all four criteria: completing the full training curriculum shown below, engaging your SSE on a co-development opportunity tagged <b>"OPS FY26 Layered Security Certification"</b> in Salesforce, closing a real deal of <b>$5,000 or more</b>, and participating in a case study. This dashboard tracks curriculum completion and Closed Won sales progress toward those requirements &mdash; certification itself is confirmed separately once all four are met.</div>
 
 <!-- ── Filters ── -->
@@ -687,7 +696,11 @@ def generate_html(people, date_label, sales_cert, sales_deals, date_iso=''):
 </div>
 
 <script>
-const PEOPLE      = {people_json};
+const ALL_PEOPLE  = {people_json};
+// US / Canada tabs: country comes from the email address (.ca = Canada, everything else = US).
+function countryOf(p){{ return (p.Email || "").trim().toLowerCase().endsWith(".ca") ? "ca" : "us"; }}
+let country = "us";
+let PEOPLE  = ALL_PEOPLE.filter(function(p){{ return countryOf(p) === country; }});
 const SALES_CERT  = {sales_cert_json};
 const SALES_DEALS = {sales_deals_json};
 </script>
@@ -840,13 +853,32 @@ function fmtDate(d){{
   var pts = d.split("-"), months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return months[parseInt(pts[1]) - 1] + " " + parseInt(pts[2]) + ", " + pts[0];
 }}
-// ── Populate market dropdown ──
-(function(){{
+// ── Populate market dropdown (markets for the current country only) ──
+function fillMarkets(){{
+  var html = '<option value="">All Markets</option>';
   var markets = [...new Set(PEOPLE.map(function(p){{ return p.Market; }}).filter(Boolean))].sort();
-  markets.forEach(function(m){{
-    sel("f-market").innerHTML += '<option value="' + m + '">' + m + "</option>";
-  }});
-}})();
+  markets.forEach(function(m){{ html += '<option value="' + escHtml(m) + '">' + escHtml(m) + "</option>"; }});
+  sel("f-market").innerHTML = html;
+}}
+fillMarkets();
+sel("tab-us-count").textContent = ALL_PEOPLE.filter(function(p){{ return countryOf(p) === "us"; }}).length;
+sel("tab-ca-count").textContent = ALL_PEOPLE.filter(function(p){{ return countryOf(p) === "ca"; }}).length;
+
+// ── US / Canada tab switch ──
+function setCountry(c){{
+  if(c === country) return;
+  country = c;
+  sel("tab-us").classList.toggle("active", c === "us");
+  sel("tab-ca").classList.toggle("active", c === "ca");
+  PEOPLE = ALL_PEOPLE.filter(function(p){{ return countryOf(p) === country; }});
+  fillMarkets();
+  selectedEmail = null;
+  sel("roster-right").innerHTML = '<div class="no-data">Select a person to view details</div>';
+  applyFilters();
+  var firstRow = sel("roster-left").querySelector(".progress-row");
+  if(firstRow) showDetail(firstRow.dataset.email);
+}}
+function countryLabel(){{ return country === "ca" ? "Canada" : "US"; }}
 
 function resetFilters(){{
   sel("f-market").value = "";
@@ -1283,7 +1315,7 @@ function setupPrintHeader(title, subtitle){{
   var hireStatus = sel("f-hirestatus").options[sel("f-hirestatus").selectedIndex].text;
   var role = sel("f-role").options[sel("f-role").selectedIndex].text;
   var search = sel("f-search").value;
-  var parts  = ["Status: " + status, "Market: " + market, "Hire Status: " + hireStatus, "Role: " + role];
+  var parts  = ["Country: " + countryLabel(), "Status: " + status,"Market: " + market, "Hire Status: " + hireStatus, "Role: " + role];
   if(search) parts.push("Search: " + search);
   sel("ph-filters").textContent = parts.join("  |  ");
 }}
@@ -1358,7 +1390,7 @@ function runExportXLSX(type){{
     ws['!cols']=colWidths.map(function(w){{ return {{wch:w}}; }});
     return ws;
   }}
-  function dlXLSX(name,wb){{ XLSX.writeFile(wb,name+'.xlsx'); }}
+  function dlXLSX(name,wb){{ XLSX.writeFile(wb,name+'-'+country+'.xlsx'); }}
   var wb=XLSX.utils.book_new();
   if(type==="full"){{
     var total=filtered.length;

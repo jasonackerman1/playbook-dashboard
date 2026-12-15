@@ -1,6 +1,29 @@
 # Playbook Dashboard — Project Status
 
-Last updated: 2026-12-09
+Last updated: 2026-12-15
+
+---
+
+## Recent Changes (2026-12-15)
+
+**Layered Security: new US / Canada tabs.** The dashboard was one combined board; it now has a
+🇺🇸 US / 🇨🇦 Canada tab bar under the header (opens on US). Country comes from the email address
+(`.ca` = Canada, everything else = US). Stat cards, charts, the Market list, the roster and exports all
+follow the tab; exports say which country they cover. Tested in headless Chrome (switching tabs, a
+Market filter inside Canada, the detail panel), no errors.
+
+**Layered Security data 12.15.** Resmie's new Curricula Report is the first to include Canadian reps
+(the 12.14 one was US only): 605 people, 508 US and 97 Canada, same `LSFDS` curriculum and columns.
+US completion 88% (448 of 508), Canada 54% (52 of 97).
+
+**Sales Training dashboard, confirmed (no change):** a course counts only when its Completion Status
+starts with COMPLETE **and** its Completion Date is in the current fiscal year (since April 1). Unlike
+Accelerate Onboarding, which counts from status alone, it needs the date to place the completion in the
+fiscal year.
+
+**Open:** the homepage Layered Security card still shows both countries combined (605). The
+requirements note still says "Direct Sales" and names the US Salesforce tag. Canada shows 0 Certified /
+Closed Won: ask Resmie whether the Certification and OPS reports include Canadian reps.
 
 ---
 
