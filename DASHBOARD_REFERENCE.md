@@ -310,7 +310,8 @@ information already in the stat row.
 - **`Complete`** is derived from **actual module count**, never trusted from the LMS's own
   "Curriculum Complete" flag — that flag can go stale (stuck reporting complete under an old
   11-module requirement even after a 12th module was added).
-- **Closed Won:** a deal counts only if Stage = "Closed Won" **and** Amount ≥ $5,000, joined to the
+- **Closed Won:** a deal counts only if Stage = "Closed Won" **and** Amount ≥ $5,000 (**$3,000 for
+  Canadian reps**, email ending `.ca`, since 2026-12-15; the Canada tab's note shows $3,000), joined to the
   roster by "Opportunity Owner Email." A Closed Won deal does **not** by itself mark someone
   Certified — Certified comes exclusively from the separate Certification Report file.
 - **New Hire / Role filtering** (added 2026-10-06, ported from Healthcare): `isNewHire(p)` — rolling

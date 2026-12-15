@@ -110,7 +110,8 @@ def person_key(email, first, last):
 
 CERT_FILE_GLOB  = 'cert-data/Layered-Security-Certification-Report-*.xlsx'
 DEALS_FILE_GLOB = 'cert-data/Layered-Security-Certification-OPS-FY26-*.xlsx'
-DEAL_MIN_AMOUNT = 5000
+DEAL_MIN_AMOUNT    = 5000   # US reps
+DEAL_MIN_AMOUNT_CA = 3000   # Canadian reps (email ends in .ca)
 
 
 def _find_col(header, *substrings, exclude=None):
@@ -151,7 +152,8 @@ def load_sales_cert():
 
 
 def load_sales_deals():
-    """Layered Security OPS FY26 opportunity export — Closed Won deals of $5,000+ count toward
+    """Layered Security OPS FY26 opportunity export — Closed Won deals of $5,000+ ($3,000+ for
+    Canadian reps, email ending .ca) count toward
     the sales-proof piece of certification. Returns email(lower) -> {'closedWon': int,
     'amount': float, 'accountName': str, 'closeDate': str}."""
     files = sorted(glob.glob(DEALS_FILE_GLOB))
@@ -187,7 +189,7 @@ def load_sales_deals():
                 amt = float(re.sub(r'[^0-9.\-]', '', str(row[amount_col])))
             except ValueError:
                 amt = 0
-        if amt < DEAL_MIN_AMOUNT:
+        if amt < (DEAL_MIN_AMOUNT_CA if email.endswith('.ca') else DEAL_MIN_AMOUNT):
             continue
         result[email]['closedWon'] += 1
         result[email]['amount']    += amt
@@ -576,7 +578,7 @@ def generate_html(people, date_label, sales_cert, sales_deals, date_iso=''):
   <button class="country-tab active" id="tab-us" onclick="setCountry('us')">&#127482;&#127480; US<span class="tab-count" id="tab-us-count"></span></button>
   <button class="country-tab" id="tab-ca" onclick="setCountry('ca')">&#127464;&#127462; Canada<span class="tab-count" id="tab-ca-count"></span></button>
 </div>
-<div class="curriculum-note print-hide">Earning the Certified Layered Security Specialist designation requires all four criteria: completing the full training curriculum shown below, engaging your SSE on a co-development opportunity tagged <b>"OPS FY26 Layered Security Certification"</b> in Salesforce, closing a real deal of <b>$5,000 or more</b>, and participating in a case study. This dashboard tracks curriculum completion and Closed Won sales progress toward those requirements &mdash; certification itself is confirmed separately once all four are met.</div>
+<div class="curriculum-note print-hide">Earning the Certified Layered Security Specialist designation requires all four criteria: completing the full training curriculum shown below, engaging your SSE on a co-development opportunity tagged <b>"OPS FY26 Layered Security Certification"</b> in Salesforce, closing a real deal of <b><span id="deal-min">$5,000</span> or more</b>, and participating in a case study. This dashboard tracks curriculum completion and Closed Won sales progress toward those requirements &mdash; certification itself is confirmed separately once all four are met.</div>
 
 <!-- ── Filters ── -->
 <div class="filters">
@@ -787,7 +789,7 @@ var INFO_MSGS = {{
   "in-progress":     "People who have started the curriculum and completed at least one module, but haven't finished everything yet.",
   "not-started":     "People who are assigned to the curriculum but haven't completed any modules yet.",
   "past-due":        "People who have not finished the curriculum and have passed their required completion date (negative days remaining in the LMS export).",
-  "sales-certified": "People confirmed as certified in the Sales Certification report — curriculum completion plus the $5,000 sale, SSE engagement, and case study confirmed externally. Anyone not listed there is treated as not yet certified.",
+  "sales-certified": "People confirmed as certified in the Sales Certification report — curriculum completion plus the $5,000 sale (US) or $3,000 sale (Canada), SSE engagement, and case study confirmed externally. Anyone not listed there is treated as not yet certified.",
   "completion-rate": "The percentage of assigned people who have finished all 12 curriculum modules so far. Updates when you apply filters.",
   "market-chart":    "Curriculum progress broken down by sales market. Each bar shows how many people in that market are Complete, In Progress, or Not Started. Hover for exact counts. Updates when you apply filters.",
   "roster":          "The full list of people in the curriculum. Each row shows their manager, Layered Security status, overall completion %, and Closed Won total. Click any row to see a full course-by-course breakdown, plus certification and deal detail, in the panel on the right.",
@@ -872,12 +874,14 @@ function setCountry(c){{
   sel("tab-ca").classList.toggle("active", c === "ca");
   PEOPLE = ALL_PEOPLE.filter(function(p){{ return countryOf(p) === country; }});
   fillMarkets();
+  sel("deal-min").textContent = dealMinLabel();
   selectedEmail = null;
   sel("roster-right").innerHTML = '<div class="no-data">Select a person to view details</div>';
   applyFilters();
   var firstRow = sel("roster-left").querySelector(".progress-row");
   if(firstRow) showDetail(firstRow.dataset.email);
 }}
+function dealMinLabel(){{ return country === "ca" ? "$3,000" : "$5,000"; }}
 function countryLabel(){{ return country === "ca" ? "Canada" : "US"; }}
 
 function resetFilters(){{

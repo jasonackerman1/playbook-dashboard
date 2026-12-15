@@ -12,6 +12,11 @@ Last updated: 2026-12-15
 follow the tab; exports say which country they cover. Tested in headless Chrome (switching tabs, a
 Market filter inside Canada, the detail panel), no errors.
 
+**Layered Security: Canada deal minimum is $3,000 (US stays $5,000).** On the Canada tab the
+requirements note says "$3,000 or more", and a Canadian rep's (email ending .ca) Closed Won deal now
+counts at $3,000+ (`DEAL_MIN_AMOUNT_CA`). With the 12.14 Salesforce file this adds one Canadian rep's
+Closed Won deal that didn't count before. The "Certified" hover help mentions both amounts.
+
 **Layered Security data 12.15.** Resmie's new Curricula Report is the first to include Canadian reps
 (the 12.14 one was US only): 605 people, 508 US and 97 Canada, same `LSFDS` curriculum and columns.
 US completion 88% (448 of 508), Canada 54% (52 of 97).
