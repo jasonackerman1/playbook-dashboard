@@ -22,7 +22,8 @@ number: 🇺🇸 US count and 🇨🇦 Canada count (12.15: 508 / 97), same .ca 
 The total, completion rate and pills still count both countries together. Later the same day the flag
 counts were made larger (no change to card height), and the **Accelerate Onboarding card** got the same
 split (12.15: 🇺🇸 89 / 🇨🇦 8 of 97; Canada = reps on the `ACCELERATE_BCA` curriculum, the dashboard's own
-`isCanada` flag, which matches the .ca email rule).
+`isCanada` flag, which matches the .ca email rule). The counts then got a black box behind them (75% opacity, rounded
+corners, white text) so they stand out in dark and light mode; card height still unchanged.
 
 **Explained, no change:** Onboarding's "97 total learners" = everyone in the newest Curriculum Report:
 66 still in the program + 31 who completed it and are still listed. People who drop off the report
