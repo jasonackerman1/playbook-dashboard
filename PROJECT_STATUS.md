@@ -25,6 +25,15 @@ split (12.15: 🇺🇸 89 / 🇨🇦 8 of 97; Canada = reps on the `ACCELERATE_B
 `isCanada` flag, which matches the .ca email rule). The counts then got a black box behind them (first 75%, then 50% see-through per Jason; rounded
 corners, white text) so they stand out in dark and light mode; card height still unchanged.
 
+**Planned, ON HOLD: automatic data refresh.** Plan saved at `~/.claude/plans/zesty-wiggling-lagoon.md`
+(memory `project_lms_data_automation.md`): SuccessFactors scheduled reports land on the SuccessFactors
+SFTP → a new weekday GitHub Actions workflow fetches, checks, files them, rebuilds every dashboard,
+verifies, deploys, uploads to web services' FTP and publishes a Release → Power Automate emails web
+services. Decided: repo stays public for now, weekday mornings, LMS reports first. Resmie confirmed the
+3 opportunity reports are Salesforce; recommended route is the workflow pulling them from Salesforce's
+reports API (ask the Salesforce admin for an integration user / connected app). Waiting on: SFTP
+details, Salesforce admin answer, one sample of each scheduled report.
+
 **Explained, no change:** Onboarding's "97 total learners" = everyone in the newest Curriculum Report:
 66 still in the program + 31 who completed it and are still listed. People who drop off the report
 (e.g. earlier graduates Haynes/Stolz/Kruse) aren't counted. Option offered, not decided: show "66 in
