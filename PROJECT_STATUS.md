@@ -1,6 +1,31 @@
 # Playbook Dashboard — Project Status
 
-Last updated: 2026-12-15
+Last updated: 2026-12-21
+
+---
+
+## Recent Changes (2026-12-21)
+
+**Old data files now cleaned up automatically.** Jason asked what happens to the weekly Excel drops
+after the dashboards rebuild. Answer: the scripts copy what they need into the pages (and
+`leaderboard-data.json` / `accelerate-progress.json`); the live site and the Accelerate journey pages
+never read the Excel files. Every dashboard reads only the newest file of each report, except the
+weekly Playbook Traffic files in `data/` (all of them are needed: traffic history, trend charts, My
+Journey reading checkmarks). New `tools/prune_old_data.py` runs in the Cert, Onboarding, Leaderboard,
+Sales Training and LMS Engagement workflows before the rebuild, keeps the newest file of each report,
+and deletes the older copies (never `data/` or `.json` files). Verified by building every dashboard
+with and without the old files: identical (only build timestamps differ). The first run of each
+workflow clears the backlog (cert-data 67 → keeps 6, onboarding-data 101 → 6, leaderboard-data 100 → 6,
+sales-training-data 12 → 4). Side benefit: three scripts pick the "newest" file alphabetically, which
+would have picked December over January after the new year; with one file per report that can't happen.
+
+**Privacy, discussed (nothing changed):** anything ever committed stays in the git history. To keep
+data out of history going forward, files must never be committed (the on-hold data automation plan
+does this: download from SFTP, build, discard). Bigger point: the built pages and
+`accelerate-progress.json` contain the people data and are public, so the real fix is making the repo
+private (hides old history too) and serving the KM Academy logos + the 2 JSON files from the KM
+server. Open question for Jason: `EmployeeID API Show and Tell.docx` is committed in
+`onboarding-data/` and `leaderboard-data/` (public repo); confirm it belongs there.
 
 ---
 

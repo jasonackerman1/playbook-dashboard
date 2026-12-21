@@ -36,6 +36,9 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Remove older data files (keep newest of each report)
+        run: python tools/prune_old_data.py cert-data
+
       - name: Run cert dashboard update
         run: python update_cert_dashboard.py
 
@@ -50,6 +53,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add cert-*.html index.html
+          git add -A cert-data
           git diff --staged --quiet || git commit -m "Auto-update cert dashboards [skip ci]"
           # Several workflows can fire from one push and all commit to main.
           # If another one pushed first, pull its commit and try again.

@@ -1,6 +1,6 @@
 # Playbook Dashboard Suite — Reference Documentation
 
-Last updated: 2026-10-21
+Last updated: 2026-12-21
 
 This is the **master reference** for every dashboard in this repo — what each one is for, what
 it measures, and the custom formulas/business rules baked into it. It is a *reference*, not a
@@ -35,6 +35,16 @@ the sole source of truth going forward.
   **Fixed 2026-11-02:** every workflow's push step now retries up to 5 times after pulling the other
   workflow's commit (`git pull --rebase -X theirs`), and every `deploy` job shares a `pages-deploy`
   concurrency group so deploys queue instead of colliding.
+- **Old data files are removed automatically (2026-12-21).** Every dashboard reads only the newest
+  file of each report, except Playbook Traffic / Dashboard Traffic and the playbook reading on My
+  Journey, which read every weekly file in `data/`. So the Cert, Onboarding, Leaderboard, Sales
+  Training and LMS Engagement workflows run `tools/prune_old_data.py <their folder>` before
+  rebuilding: it keeps the newest file of each report (by the real MM.DD.YYYY date; the old and new
+  Cert Journey names count as one report), deletes older copies and the old undated fallback files
+  (`Accelerate Leaderboard Curriculum Report *.xlsx`, `report*.xls`) once replacements exist, and
+  never touches `data/` or `.json` files. Verified: every page and JSON builds identically with or
+  without the old files. Older files stay in the git history. Built pages only need the Excel files
+  at build time; the live site never reads them.
 - **Navigation:** every dashboard's `<h1>` triple-clicks back to `index.html` (the homepage). Some
   dashboards also have a bi-directional hamburger (☰) menu linking directly to a few sibling
   dashboards — not universal, check the individual dashboard's section below.
